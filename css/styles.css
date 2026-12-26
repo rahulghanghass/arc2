@@ -156,10 +156,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 @media (max-width: 767px) {
   /* phones: headline, then the moving road full width, then the quick quote, all on the first screen */
-  .hero { --scene-h: 128px; display: grid; padding-top: 12px; }
+  .hero { --scene-h: 180px; display: grid; padding-top: 12px; }
   .hero-grid { display: contents; }
   .hero-copy { order: 1; position: relative; padding: 0 var(--pad); }
   .hero-scene { order: 2; margin-top: 4px; }
+  .hero-scene svg { width: calc(100% + 90px); max-width: none; margin-left: -90px; } /* bigger truck, kept on screen */
   .hero .quote-card { order: 3; margin: 4px var(--pad) 24px; padding: 18px 18px 14px; }
   .hero .kicker, .hero-sub .more, .quote-sub, .hero .form-note { display: none; }
   .hero h1 { font-size: 34px; margin-top: 0; }
