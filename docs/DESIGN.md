@@ -23,8 +23,11 @@ The second version of the Anshu Road Carriers website: a night-highway look with
 
 ## Logo
 
-A road running to the horizon: its two edges form an **A**, the centre dashes are signal amber.
-Files: `brand/mark.svg`, `brand/favicon.svg`, `brand/logo.png`, icons and `brand/og-image.png`.
+The original Anshu logo (double chevron, speed lines, ANSHU wordmark, ROAD CARRIERS band), shapes unchanged.
+Only the colours change for the dark theme: navy and white become off-white `#E8ECF2`, red becomes signal amber
+`#FFB224`, and the ROAD CARRIERS lettering on the amber band is ink `#07090D`.
+Files: `brand/logo.svg` (header), `brand/logo-tagline.svg` (footer, truck livery), `brand/mark.svg`,
+`brand/favicon.svg`, `brand/logo.png`, icons and `brand/og-image.png`.
 
 ## Motion
 

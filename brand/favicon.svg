@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#07090D"/><g transform="translate(4 4) scale(.75)"><path d="M3.5 29 13 3.5M28.5 29 19 3.5" fill="none" stroke="#E8ECF2" stroke-width="3.5" stroke-linecap="round"/><path d="M16 28v-5.5M16 17.5v-3.5M16 10v-2" fill="none" stroke="#FFB224" stroke-width="2.5" stroke-linecap="round"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><title>Anshu Road Carriers</title>
+<rect width="512" height="512" rx="112" fill="#10141B"/>
+<g transform="translate(256 256) scale(3.3) translate(-42 -50)">
+<polygon points="-5.25,30 22.75,30 21.48,36 -6.52,36" fill="#FFB224"/>
+<polygon points="13.64,47 33.64,47 32.36,53 12.36,53" fill="#FFB224"/>
+<polygon points="3.52,64 15.52,64 14.25,70 2.25,70" fill="#FFB224"/>
+<polygon points="12.5,10 40.5,10 66,50 23.5,90 -4.5,90 38,50" fill="#E8ECF2"/>
+<polygon points="46.5,10 70.5,10 96,50 53.5,90 29.5,90 72,50" fill="#FFB224"/>
+</g>
+</svg>

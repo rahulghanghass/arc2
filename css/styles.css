@@ -102,10 +102,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .is-scrolled .site-header { border-bottom-color: var(--line); background: rgba(7, 9, 13, 0.9); }
 .header-inner { height: 100%; display: flex; align-items: center; gap: 24px; }
-.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
-.brand .mark { width: 30px; height: 30px; }
-.brand-name { display: flex; flex-direction: column; font-weight: 600; font-size: 18px; line-height: 1; letter-spacing: -0.01em; }
-.brand-name small { margin-top: 4px; font: 400 11px/1 var(--mono); letter-spacing: 0.02em; color: var(--muted); }
+.brand { display: inline-flex; align-items: center; flex-shrink: 0; text-decoration: none; }
+.brand img { display: block; height: 42px; width: auto; }
+.brand--footer img { height: 68px; }
 .nav { margin-left: auto; }
 .nav-list { display: flex; gap: 4px; }
 .nav-list a { position: relative; display: block; padding: 8px 12px; border-radius: var(--r-sm); color: var(--text-2); font-size: 15px; text-decoration: none; transition: color var(--fast) var(--ease), background-color var(--fast) var(--ease); }
@@ -524,7 +523,6 @@ html.js .lineup-row.is-in .rig-body, html.js .lineup-row.is-in .rig-cab, html.js
 .footer-grid { display: grid; gap: 32px; }
 @media (min-width: 768px) { .footer-grid { grid-template-columns: 1.5fr 1fr 1fr 1.5fr; gap: 40px; } }
 .footer-about p { margin-top: 16px; max-width: 34ch; }
-.footer-tag { color: var(--accent); font-size: 13px; }
 .site-footer h2 { font-size: 13px; font-weight: 500; color: var(--muted); font-family: var(--mono); margin-bottom: 14px; }
 .footer-links { display: grid; gap: 4px; }
 .footer-links a, .footer-contact a { text-decoration: none; display: inline-block; padding: 6px 0; }
