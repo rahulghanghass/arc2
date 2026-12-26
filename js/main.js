@@ -199,8 +199,29 @@
       entries.forEach(function (entry) { entry.target.classList.toggle('is-offscreen', !entry.isIntersecting); });
     });
     each('[data-loop]', function (el) { loopIO.observe(el); });
+
+    /* Fleet lineup: a truck drives in while its row is in the middle of the screen and drives off when it leaves */
+    var driveIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var row = entry.target;
+        if (entry.isIntersecting) {
+          if (row.classList.contains('is-gone')) {
+            // it left to the right: put it back behind the left edge without animating, then drive in again
+            row.classList.add('is-reset');
+            row.classList.remove('is-gone');
+            void row.offsetWidth;
+            row.classList.remove('is-reset');
+          }
+          row.classList.add('is-in');
+        } else if (row.classList.contains('is-in')) {
+          row.classList.remove('is-in');
+          row.classList.add('is-gone');
+        }
+      });
+    }, { rootMargin: '-12% 0px -12% 0px', threshold: 0 });
+    each('[data-drive]', function (el) { driveIO.observe(el); });
   } else {
-    each('[data-reveal]', function (el) { el.classList.add('is-in'); });
+    each('[data-reveal], [data-drive]', function (el) { el.classList.add('is-in'); });
   }
   // Tells the head script's fallback that reveals are wired up, so the page stays hidden-until-revealed.
   window.arc2Ready = true;
