@@ -1,0 +1,12 @@
+// Cloudflare config: serves this folder as a static site (Workers builds).
+// No domain is attached, so this can run on a workers.dev preview link
+// without touching the live anshuroadcarriers.in site.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "arc2",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "404-page"
+  }
+}
