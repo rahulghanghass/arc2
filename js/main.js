@@ -220,6 +220,14 @@
       });
     }, { rootMargin: '-12% 0px -12% 0px', threshold: 0 });
     each('[data-drive]', function (el) { driveIO.observe(el); });
+
+    /* Phones: hide the bottom call bar while the hero's quick quote is on screen, so it covers nothing */
+    var heroQuote = doc.querySelector('.hero .quote-card');
+    if (heroQuote) {
+      new IntersectionObserver(function (entries) {
+        root.classList.toggle('bar-hidden', entries[0].isIntersecting);
+      }, { threshold: 0.2 }).observe(heroQuote);
+    }
   } else {
     each('[data-reveal], [data-drive]', function (el) { el.classList.add('is-in'); });
   }
