@@ -156,11 +156,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 @media (max-width: 767px) {
   /* phones: headline, then the moving road full width, then the quick quote, all on the first screen */
-  .hero { --scene-h: 180px; display: grid; padding-top: 12px; }
+  .hero { --tight: 0px; --scene-h: 180px; --shift: clamp(0px, var(--scene-h) * 1.43 - 50vw + 28px, var(--scene-h) * 0.6 - 12px); display: grid; padding-top: 12px; }
   .hero-grid { display: contents; }
   .hero-copy { order: 1; position: relative; padding: 0 var(--pad); }
   .hero-scene { order: 2; margin-top: 4px; }
-  .hero-scene svg { width: calc(100% + 90px); max-width: none; margin-left: -90px; } /* bigger truck, kept on screen */
+  .hero-scene svg { width: calc(100% + var(--shift)); max-width: none; margin-left: calc(-1 * var(--shift)); } /* keeps the truck on screen */
   .hero .quote-card { order: 3; margin: 4px var(--pad) 24px; padding: 18px 18px 14px; }
   .hero .kicker, .hero-sub .more, .quote-sub, .hero .form-note { display: none; }
   .hero h1 { font-size: 34px; margin-top: 0; }
@@ -170,6 +170,20 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .hero .route::before, .hero .route .field::before { display: none; }
   .hero .quote-card .field { margin-bottom: 12px; }
   .hero .quote-head + .route { margin-top: 12px; }
+}
+@media (max-width: 374px) {
+  .hero .quote-meta { display: none; }
+  .hero .route .field input { padding: 0 10px; }
+}
+/* phones of any height: the road takes what the headline and form leave free (svh = visible height with the browser bars).
+   Under 624px, such as an iPhone SE, --tight becomes 58px: the intro line folds away and the card padding shrinks.
+   svh rather than a height media query, so nothing jumps when the bars collapse on scroll. */
+@supports (height: 100svh) {
+  @media (max-width: 767px) {
+    .hero { --tight: clamp(0px, (624px - 100svh) * 999, 58px); --scene-h: clamp(104px, 100svh - 514px + var(--tight) * 1.2, min(56vw, 240px)); }
+    .hero-sub { max-height: clamp(0px, (100svh - 624px) * 999, 200px); margin-top: clamp(0px, (100svh - 624px) * 999, 8px); overflow: hidden; }
+    .hero .quote-card { padding-block: calc(18px - var(--tight) / 10) calc(14px - var(--tight) / 10); }
+  }
 }
 @media (min-width: 768px) and (max-width: 959px) {
   .hero { padding-top: 32px; }
